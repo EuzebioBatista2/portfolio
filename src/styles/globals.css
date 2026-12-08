@@ -70,6 +70,7 @@ h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; lette
 .portrait { position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 1.075; border-radius: 5px 110px 5px 5px; object-fit: cover; object-position: center 8%; filter: saturate(.82); }
 .portrait-frame { position: absolute; inset: 17px 0 0 17px; border: 1px solid #a9ba8f; border-radius: 5px 110px 5px 5px; }
 .photo-caption { position: absolute; z-index: 2; bottom: 32px; left: -22px; padding: 11px 15px; background: var(--surface); box-shadow: var(--shadow); color: var(--muted); font-size: 10px; letter-spacing: .06em; }
+.site:not(.site-dark) .photo-caption { background: #e3e9d8; }
 
 html.motion-ready [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.25,1); }
 html.motion-ready [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
@@ -107,6 +108,8 @@ html.motion-ready [data-reveal].is-visible { opacity: 1; transform: translateY(0
 .project-card:hover { transform: translateY(-5px) scale(1.01); box-shadow: var(--shadow); }
 html.motion-ready .project-card[data-reveal] { transition: opacity .65s ease, transform .22s ease, box-shadow .22s ease; }
 html.motion-ready .project-card[data-reveal]:hover { transform: translateY(-5px) scale(1.01); box-shadow: var(--shadow); }
+.project-card.is-static { cursor: default; }
+.project-card.is-static:hover, html.motion-ready .project-card.is-static[data-reveal]:hover { transform: none; box-shadow: none; }
 .project-card-sage { background: #e5eadc; }
 .project-card-blue { background: #dce7e9; }
 .project-card-sand { background: #f3e6d8; }
@@ -141,7 +144,10 @@ html.motion-ready .project-card[data-reveal]:hover { transform: translateY(-5px)
 .education-card h3 { margin: 18px 0 8px; font-family: Georgia, 'Times New Roman', serif; font-size: 25px; font-weight: 500; line-height: 1.2; }
 .education-card > p:not(.eyebrow) { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
 .education-card time, .course-entry time { color: var(--muted); font-size: 11px; }
-.course-list { border-top: 1px solid var(--line); }
+.course-list .course-group-label { margin: 16px 0 2px; }
+.course-list .course-group-label:first-child { margin-top: 0; }
+.course-entry-last { border-bottom: 0; }
+.resume-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
 .course-entry { display: grid; grid-template-columns: 78px 1fr; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); }
 .course-entry time { padding-top: 2px; }
 .course-entry h3 { margin: 0 0 3px; font-size: 13px; font-weight: 700; line-height: 1.45; }

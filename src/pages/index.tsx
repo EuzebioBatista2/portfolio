@@ -12,49 +12,100 @@ type Comment = {
   createdAt?: string;
 };
 
-const projects = [
+type Project = {
+  number: string;
+  type: string;
+  title: string;
+  color: string;
+  description: string;
+  stack: string;
+  href?: string;
+  isOwn?: boolean;
+};
+
+const projects: Project[] = [
   {
     number: "01",
+    type: "IA aplicada · produto próprio",
+    title: "FSWEB AI Automated Contact",
+    color: "sage",
+    description:
+      "Assistente de IA para lojas WooCommerce: busca produtos no catálogo em tempo real, confirma o item, monta o carrinho e responde dúvidas da loja a partir de contexto próprio. Multi-provedor, com rate limiting e controle de tokens e custo por conversa.",
+    stack: "PHP 8 · JavaScript · OpenAI · Claude · DeepSeek · Groq",
+    isOwn: true,
+  },
+  {
+    number: "02",
+    type: "Agente de IA · produto próprio",
+    title: "Guia_IA",
+    color: "blue",
+    description:
+      "Agente local em Python que interpreta intenção, mantém memória e executa ações no computador e no navegador, combinando LLM de texto com modelo de visão e entrada e saída por voz.",
+    stack: "Python · LLM · Visão computacional · Voz",
+    isOwn: true,
+  },
+  {
+    number: "03",
+    type: "Mobile",
+    title: "SaveLink",
+    color: "lavender",
+    description:
+      "Aplicativo mobile para salvar e organizar links em containers, com autenticação, armazenamento local e sincronização via Firebase.",
+    stack: "React Native · JavaScript · Firebase",
+    href: "https://github.com/euzebiobatista2/SaveLink",
+  },
+  {
+    number: "04",
     type: "Aplicação web",
     title: "Car Control",
-    color: "sage",
+    color: "sand",
     description:
       "Gestão de clientes, veículos e revisões com painel para acompanhar os dados.",
     stack: "Laravel · Vue.js · PostgreSQL",
     href: "https://carcontrol.great-site.net",
   },
   {
-    number: "02",
+    number: "05",
     type: "Produtividade",
     title: "DevNotes",
-    color: "blue",
+    color: "peach",
     description:
       "Aplicação de anotações acessível em diferentes dispositivos, criada para organizar ideias e referências.",
-    stack: "React · Styled Components · Node.js",
+    stack: "React · Node.js · MongoDB · JWT",
     href: "https://my-dev-notes.vercel.app",
   },
   {
-    number: "03",
+    number: "06",
     type: "Gestão comercial",
     title: "My Commerce",
-    color: "sand",
+    color: "mint",
     description:
       "Ferramenta para apoiar pequenos comerciantes no controle de vendas.",
-    stack: "React · TypeScript",
-    href: "https://my-commerce-euzebiobatista2.vercel.app",
+    stack: "Next.js · TypeScript · Tailwind · Firebase",
+    href: "https://my-commerce-gules.vercel.app",
   },
   {
-    number: "04",
+    number: "07",
     type: "Produtividade",
     title: "Crono Todo List",
-    color: "lavender",
+    color: "sage",
     description:
       "Lista de tarefas responsiva com cartões, histórico, recorrência e prazos para organizar projetos e atividades.",
-    stack: "JavaScript · CSS",
+    stack: "React · Node.js · Express · MongoDB",
     href: "https://crono-todo-list.vercel.app",
   },
   {
-    number: "05",
+    number: "08",
+    type: "Produto WordPress",
+    title: "FSWEB Comments Core",
+    color: "blue",
+    description:
+      "Sistema de avaliações e feedback para WordPress, com custom post type, shortcodes, envio via AJAX protegido por nonce e moderação no admin. Edição gratuita publicada com add-on PRO.",
+    stack: "PHP 8 · JavaScript · WordPress",
+    isOwn: true,
+  },
+  {
+    number: "09",
     type: "Jogo web",
     title: "Vue FlappyBird",
     color: "peach",
@@ -64,10 +115,10 @@ const projects = [
     href: "https://vueflappybird.great-site.net",
   },
   {
-    number: "06",
+    number: "10",
     type: "Jogo web",
     title: "Azura Tactics",
-    color: "mint",
+    color: "lavender",
     description:
       "RPG tático web em estilo 8-bit com batalhas por turnos, classes de personagens e partidas online.",
     stack: "JavaScript · CSS · Multiplayer",
@@ -78,10 +129,24 @@ const projects = [
 const experiences = [
   {
     date: "09/2024 — atual",
-    title: "Desenvolvedor WordPress",
+    title: "Desenvolvedor PHP / WordPress",
     company: "LINKNACIONAL",
     detail:
-      "Manutenção e evolução de plugins WooCommerce, integrações de pagamento e segurança, APIs em Laravel e otimização de performance.",
+      "Desenvolvimento e manutenção de plugins WooCommerce com 5.000+ instalações ativas, refatoração de código legado com foco em arquitetura e segurança, integração de gateways de pagamento, antifraude e APIs em Laravel. Rotina com Git/GitHub, code review, Docker, CI/CD e Scrum.",
+  },
+  {
+    date: "08/2023 — 11/2023",
+    title: "Técnico de Informática",
+    company: "CITYMIX",
+    detail:
+      "Suporte técnico a usuários, manutenção preventiva e corretiva de computadores e periféricos e apoio à infraestrutura de TI.",
+  },
+  {
+    date: "02/2023 — 04/2023",
+    title: "Operador de Monitoramento",
+    company: "ITLINE",
+    detail:
+      "Monitoramento de ambientes e serviços de TI, identificação de incidentes e acionamento dos times responsáveis.",
   },
   {
     date: "01/2018 — 03/2022",
@@ -92,50 +157,64 @@ const experiences = [
   },
 ];
 
+const certifications = [
+  { date: "01/2025", title: "CC50 — Ciência da Computação", provider: "Harvard" },
+  { date: "12/2022", title: "PCAP: Programming Essentials in Python", provider: "OpenEDG Python Institute / Cisco" },
+  { date: "11/2022", title: "NDG Linux Essentials", provider: "Cisco Networking Academy / LPI" },
+];
+
 const courses = [
-  { date: "11/2026", title: "AWS, na prática!", provider: "Udemy" },
-  { date: "01/2025", title: "CS50 — Ciência da Computação", provider: "Harvard" },
-  { date: "01/2024", title: "Figma: Design de Interfaces do Zero ao Profissional", provider: "Udemy" },
+  { date: "11/2026", title: "AWS na Prática", provider: "Udemy" },
+  { date: "02/2025", title: "PHP do Zero a Maestria (+4 projetos)", provider: "Udemy" },
+  { date: "12/2024", title: "Angular 17+ com TypeScript do Básico ao Avançado", provider: "Udemy" },
+  { date: "08/2024", title: "C# Essencial (LINQ, .NET 7 e .NET 8)", provider: "Udemy" },
+  { date: "07/2024", title: "Docker para Desenvolvedores (Docker Swarm e Kubernetes)", provider: "Udemy" },
+  { date: "11/2023", title: "SQL para Análise de Dados do Básico ao Avançado", provider: "Udemy" },
+  { date: "11/2023", title: "Testes Unitários e TDD com PHP e PHPUnit", provider: "Udemy" },
   { date: "08/2023", title: "Desenvolvimento Web Avançado com PHP, Laravel e Vue.js", provider: "Udemy" },
   { date: "06/2023", title: "Curso Completo do Desenvolvedor Node.js e MongoDB", provider: "Udemy" },
   { date: "05/2023", title: "Next.js e React — Curso Completo", provider: "Udemy" },
+  { date: "05/2023", title: "Entendendo TypeScript", provider: "Udemy" },
   { date: "04/2023", title: "Git e GitHub Essencial para o Desenvolvedor", provider: "Udemy" },
 ];
 
 const skills = [
-  "WordPress",
-  "WooCommerce",
   "PHP",
   "Laravel",
+  "CodeIgniter",
+  "WordPress",
+  "WooCommerce",
   "JavaScript",
   "TypeScript",
-  "Node.js",
   "React",
+  "Next.js",
+  "Node.js",
   "React Native",
-  "Vue.js",
-  "Angular",
   "Python",
   "C#",
-  "jQuery",
+  "LLM & RAG",
+  "Docker",
+  "Kubernetes",
+  "CI/CD",
+  "PHPUnit & TDD",
   "MySQL",
   "PostgreSQL",
   "MongoDB",
+  "Vue.js",
+  "Angular",
   "Firebase",
-  "Git",
-  "Styled Components",
-  "Bootstrap",
-  "Figma",
-  "Photoshop",
-  "Canva",
+  "Git & GitHub",
+  "Linux",
   "AWS",
-  "OpenClaw",
-  "Hermes Agent",
+  "APIs REST",
+  "Scrum",
+  "Figma",
 ];
 
 const siteUrl = "https://portfolio-euzebiobatista.vercel.app";
-const siteTitle = "Euzebio Batista | Desenvolvedor Full-Stack PHP e WordPress";
+const siteTitle = "Euzebio Batista | Desenvolvedor Full-Stack PHP/Laravel, React e IA";
 const siteDescription =
-  "Desenvolvedor full-stack com foco em PHP e WordPress. Conheça projetos com Laravel, React, Node.js, Python e C#, além da minha experiência e habilidades.";
+  "Desenvolvedor full-stack com foco em PHP/Laravel e no ecossistema React/TypeScript. Desenvolvo plugins WooCommerce com mais de 5.000 instalações ativas e produtos que aplicam LLMs, RAG e agentes de IA.";
 
 const profileStructuredData = {
   "@context": "https://schema.org",
@@ -152,6 +231,7 @@ const profileStructuredData = {
     sameAs: [
       "https://www.linkedin.com/in/euzebio-batista/",
       "https://github.com/EuzebioBatista2",
+      "https://github.com/euzebiodeveloper",
     ],
     knowsAbout: skills,
   },
@@ -301,8 +381,9 @@ export default function Home() {
             <p className="eyebrow"><span className="availability-dot" /> Desenvolvedor Full-Stack</p>
             <h1>Olá, sou<br /><em>Euzebio Batista.</em></h1>
             <p className="hero-intro">
-              Transformo necessidades reais em experiências digitais. Trabalho com
-              WordPress, PHP, Laravel e aplicações web modernas — do back-end à interface.
+              Construo produto de ponta a ponta: PHP e Laravel no back-end, React e
+              Next.js na interface, e IA aplicada onde ela resolve — de plugins
+              WooCommerce com mais de 5.000 instalações ativas a assistentes com LLM.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projetos"><span className="button-label">Conheça meu trabalho</span><ActionIcon name="projects" /></a>
@@ -310,8 +391,10 @@ export default function Home() {
             </div>
             <div className="social-links" aria-label="Perfis profissionais">
               <a href="https://www.linkedin.com/in/euzebio-batista/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-              <a href="https://github.com/EuzebioBatista2" target="_blank" rel="noreferrer">GitHub ↗</a>
-              <a href="/curriculo.pdf" target="_blank" rel="noreferrer">Currículo PDF ↗</a>
+              <a href="https://github.com/EuzebioBatista2" target="_blank" rel="noreferrer">GitHub · euzebiobatista2 ↗</a>
+              <a href="https://github.com/euzebiodeveloper" target="_blank" rel="noreferrer">GitHub · euzebiodeveloper ↗</a>
+              <a href="/curriculo-php-laravel.pdf" target="_blank" rel="noreferrer">Currículo PHP/Laravel ↗</a>
+              <a href="/curriculo-fullstack-ia.pdf" target="_blank" rel="noreferrer">Currículo Full-Stack + IA ↗</a>
             </div>
           </div>
           <div className="portrait-wrap" data-reveal>
@@ -350,18 +433,21 @@ export default function Home() {
           </div>
           <div className="about-copy">
             <p>
-              Sou desenvolvedor full-stack, com atuação principal em <strong>PHP e WordPress</strong>.
-              Crio e mantenho plugins, integro APIs e trabalho na evolução de sites e aplicações.
-              Também desenvolvo projetos com Laravel, JavaScript, TypeScript, React, Vue.js,
-              Angular, Node.js, Python e C#.
+              Sou desenvolvedor full-stack. No back-end trabalho com <strong>PHP e Laravel</strong>:
+              APIs REST, integração de gateways de pagamento, antifraude e refatoração de
+              código legado. No front-end, React, Next.js, TypeScript e Vue.js; no mobile,
+              React Native.
             </p>
             <p>
-              Gosto de entender o problema antes de escolher a ferramenta. No dia a dia,
-              colaboro com equipes, reviso código e busco entregar soluções claras, seguras
-              e fáceis de manter.
+              Também aplico IA em produto: integro LLMs de diferentes provedores (OpenAI,
+              Claude, DeepSeek, xAI e Groq), uso <strong>tool calling</strong> e
+              <strong> RAG</strong> e desenvolvo agentes — inclusive um agente próprio em
+              Python com visão computacional e voz.
             </p>
             <p>
-              Também estudo serviços da AWS e uso o Figma para criar e prototipar interfaces.
+              A rotina passa por Git/GitHub, code review, Docker, CI/CD, Scrum e testes
+              automatizados com PHPUnit. Formação em Análise e Desenvolvimento de Sistemas
+              pela Estácio (2025) e certificação PCAP, do Python Institute em parceria com a Cisco.
             </p>
             <div className="skill-list" aria-label="Tecnologias e competências">
               {skills.map((skill) => <span className="skill-tag" key={skill}>{skill}</span>)}
@@ -376,24 +462,42 @@ export default function Home() {
               <a className="button button-outline" href="https://github.com/EuzebioBatista2" target="_blank" rel="noreferrer"><span className="button-label">Ver GitHub</span><ActionIcon name="code" /></a>
             </div>
             <div className="project-grid">
-              {projects.map((project) => (
-                <a
-                  className={`project-card project-card-${project.color}`}
-                  key={project.number}
-                  data-reveal
-                  href={project.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Abrir ${project.title} em nova aba`}
-                >
-                  <div>
-                    <div className="project-meta"><span>{project.number} / {project.type}</span></div>
-                    <h3>{project.title}</h3>
-                    <p>{project.description}</p>
-                  </div>
-                  <div className="project-footer"><span>{project.stack}</span></div>
-                </a>
-              ))}
+              {projects.map((project) => {
+                const className = `project-card project-card-${project.color}${project.isOwn ? " is-static" : ""}`;
+                const cardContent = (
+                  <>
+                    <div>
+                      <div className="project-meta"><span>{project.number} / {project.type}</span></div>
+                      <h3>{project.title}</h3>
+                      <p>{project.description}</p>
+                    </div>
+                    <div className="project-footer"><span>{project.stack}</span></div>
+                  </>
+                );
+
+                return project.href ? (
+                  <a
+                    className={className}
+                    key={project.number}
+                    data-reveal
+                    href={project.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Abrir ${project.title} em nova aba`}
+                  >
+                    {cardContent}
+                  </a>
+                ) : (
+                  <article
+                    className={className}
+                    key={project.number}
+                    data-reveal
+                    aria-label={`${project.title} — produto próprio, código privado`}
+                  >
+                    {cardContent}
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -402,12 +506,15 @@ export default function Home() {
           <div className="career-intro">
             <p className="eyebrow">03 / Trajetória</p>
             <h2>Experiência<br />profissional.</h2>
-            <p>Minha atuação profissional em suporte técnico e desenvolvimento web.</p>
-            <a className="button button-outline" href="/curriculo.pdf" target="_blank" rel="noreferrer"><span className="button-label">Abrir currículo</span><ActionIcon name="resume" /></a>
+            <p>Minha atuação profissional em suporte técnico e desenvolvimento web. O currículo está disponível em duas versões: focada em back-end PHP/Laravel e full-stack com IA.</p>
+            <div className="resume-buttons">
+              <a className="button button-outline" href="/curriculo-php-laravel.pdf" target="_blank" rel="noreferrer"><span className="button-label">Currículo PHP/Laravel</span><ActionIcon name="resume" /></a>
+              <a className="button button-outline" href="/curriculo-fullstack-ia.pdf" target="_blank" rel="noreferrer"><span className="button-label">Currículo Full-Stack + IA</span><ActionIcon name="resume" /></a>
+            </div>
           </div>
           <div className="timeline">
             {experiences.map((experience) => (
-              <article className="timeline-entry" key={experience.title}>
+              <article className="timeline-entry" key={`${experience.company}-${experience.date}`}>
                 <time>{experience.date}</time>
                 <div><h3>{experience.title} <span>· {experience.company}</span></h3><p>{experience.detail}</p></div>
               </article>
@@ -424,10 +531,18 @@ export default function Home() {
               <article className="education-card">
                 <p className="eyebrow">Formação superior</p>
                 <h3>Análise e Desenvolvimento de Sistemas</h3>
-                <p>Estácio</p>
-                <time>01/2023 — 06/2025</time>
+                <p>Estácio · Tecnólogo (EAD)</p>
+                <time>01/2023 — 07/2025 · concluído</time>
               </article>
-              <div className="course-list" aria-label="Cursos complementares">
+              <div className="course-list" aria-label="Certificações e cursos complementares">
+                <p className="eyebrow course-group-label">Certificações</p>
+                {certifications.map((item, index) => (
+                  <article className={`course-entry${index === certifications.length - 1 ? " course-entry-last" : ""}`} key={item.title}>
+                    <time>{item.date}</time>
+                    <div><h3>{item.title}</h3><p>{item.provider}</p></div>
+                  </article>
+                ))}
+                <p className="eyebrow course-group-label">Cursos</p>
                 {courses.map((course) => (
                   <article className="course-entry" key={course.title}>
                     <time>{course.date}</time>
